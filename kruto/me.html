@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font: 20px, Arial, sans-serif;
+            background-image: url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTKVb4OS3AuQjhOkeS5c8jnWiwZNzS4u5ixuuuYhvkHT6lHwZ4s5zWh8U5T&s=10);
+            padding: 20px;
+            color: rgb(250, 186, 7);
+             background-repeat: no-repeat;
+
+  /* 2. Растягиваем картинку на весь экран с сохранением пропорций */
+  background-size: cover;
+
+  /* 3. Центрируем изображение */
+  background-position: center center;
+
+  /* 4. Фиксируем фон при прокрутке (опционально) */
+  background-attachment: fixed;
+        }
+
+        button {
+            border: none;
+
+        .input-field {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 320px;
+  padding: 12px 16px;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  color: #1f2937;
+
+  /* Фон и рамка */
+  background-color: #b92b90;
+  border: 2px solid #d94a4a;
+  border-radius: 10px;
+  outline: none;
+
+  /* Плавность анимации */
+  transition: all 0.2s ease;
+}
+  outline: none;
+  cursor: pointer;
+
+  /* Шрифт и текст */
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: 0.3px;
+
+  /* Размеры и отступы */
+  padding: 14px 28px;
+  border-radius: 12px;
+
+  /* Цвет и тень */
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+
+
+        }
+    </style>
+</head>
+<body>
+    <main>
+
+        <h1>добавление из поля</h1>
+        <div>название</div>
+        <input id="name"">
+        <button onclick="addProduct()">Добавить</button>
+        <button onclick="removeProduct()">Удалить последний</button>
+    
+    </main>
+
+   
+    <h1>Массив</h1><p>Нажми Ф12, открой консоль. Там список из двух товаров 🤯</p>
+
+    <h1>Один элемент</h1>
+    <ul id="list">
+        <li>zxzxzx</li>
+    </ul>
+
+    <script>
+        function removeProduct() {
+            products.pop();
+            showProducts();
+        }
+        const products = ['Тетрадь', 'Ручка'];
+        console.log(products);
+
+        const list = document.getElementById('list');
+        const item = document.createElement('li');
+        item.textContent = 'Книга';
+        list.append(item);
+
+        function showProducts() {
+            list.textContent = '';
+            for (const product of products) {
+                const item = document.createElement('li');
+                item.textContent = product;
+                list.append(item);
+            }
+        }
+
+        function showMassive() {
+            let counter = 0;
+          
+            for (const product of products) {
+                console.log(product);
+                counter = counter + 1;
+            }
+            console.log(counter);
+        }
+
+        function addProduct() {
+            const input = document.getElementById('name');
+            products.push(input.value);
+            input.value = '';
+            showProducts()
+        }
+    </script>
+
+    <main>
+        <h1>Показываем список</h1>
+        <button onclick="showProducts()">Показать</button>
+        <button onclick="showMassive()">Показать2</button>
+        <button onclick="addProduct()">Добавить книгу</button>
+    </main>
+</body>
+</html>
